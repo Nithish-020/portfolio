@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nithish — Portfolio</title>
+  <meta name="description" content="Portfolio of Nithish: interfaces people want to poke.">
+  <meta name="theme-color" content="#0d0d12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c6ff4d'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='900' font-size='38' text-anchor='middle' fill='%230d0d12'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Back to top"><span data-c="initials">N</span><i>.</i></a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#strengths">Strengths</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+    </nav>
+    <a class="btn btn-small" href="#contact">Say hi</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <p class="eyebrow"><span class="dot" id="avail"></span><span id="hero-eyebrow"></span></p>
+      <h1 id="hero-title"></h1>
+      <p class="lede" id="hero-sub"></p>
+      <div class="cta-row">
+        <a class="btn" href="#projects">See my work</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+      <p class="hint" id="hint">psst — the shapes are clickable. Pop them all.</p>
+    </section>
+
+    <section id="about" class="section">
+      <h2 class="kicker reveal"><span>01</span> About</h2>
+      <div class="about-grid">
+        <div class="card tilt photo reveal" id="photo"></div>
+        <div class="reveal">
+          <div id="about-text" class="prose"></div>
+          <dl class="stats" id="stats"></dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="strengths" class="section">
+      <h2 class="kicker reveal"><span>02</span> What I'm strong at</h2>
+      <div class="grid-3" id="strength-grid"></div>
+      <div class="marquee reveal" aria-label="Tools I use"><div class="track" id="tools"></div></div>
+    </section>
+
+    <section id="experience" class="section">
+      <h2 class="kicker reveal"><span>03</span> Experience</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <section id="projects" class="section">
+      <h2 class="kicker reveal"><span>04</span> Projects</h2>
+      <div class="grid-2" id="project-grid"></div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2 class="kicker reveal"><span>05</span> Contact</h2>
+      <p class="big reveal" id="contact-headline"></p>
+      <p class="lede reveal" id="contact-sub"></p>
+      <div class="contact-grid">
+        <div class="reveal">
+          <button class="email" id="email" type="button" title="Copy email address">
+            <span id="email-text"></span><em id="email-state">copy</em>
+          </button>
+          <ul class="socials" id="socials"></ul>
+        </div>
+        <form class="card form reveal" id="form">
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>What's on your mind?<textarea name="message" rows="4" required></textarea></label>
+          <button class="btn" type="submit">Open in my email app →</button>
+          <p class="fine">This opens a pre-filled email. Nothing is stored or sent from this page.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> <span data-c="name"></span></span>
+    <span>Built by hand with three.js. No templates were harmed.</span>
+  </footer>
+
+  <div class="hud" id="hud" hidden>
+    <span class="hud-count"><b id="pop-count">0</b>/<span id="pop-total">0</span> popped</span>
+    <button type="button" id="gravity" aria-pressed="false">Gravity: off</button>
+  </div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="card modal-card">
+      <p class="eyebrow">Achievement unlocked</p>
+      <h3 id="modal-title">You popped every single one.</h3>
+      <p>That's the kind of curiosity I like in the people I work with. Since you're clearly not in a hurry, let's talk.</p>
+      <div class="cta-row">
+        <a class="btn" href="#contact" id="modal-go">Say hi</a>
+        <button class="btn btn-ghost" type="button" id="modal-close">Keep playing</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
